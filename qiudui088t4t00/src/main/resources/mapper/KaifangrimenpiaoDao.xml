@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dao.KaifangrimenpiaoDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.entity.KaifangrimenpiaoEntity" id="kaifangrimenpiaoMap">
+        <result property="saishimingcheng" column="saishimingcheng"/>
+        <result property="huodongleixing" column="huodongleixing"/>
+        <result property="saishihaibao" column="saishihaibao"/>
+        <result property="changdimingcheng" column="changdimingcheng"/>
+        <result property="kaifangshijian" column="kaifangshijian"/>
+        <result property="changdiweizhi" column="changdiweizhi"/>
+        <result property="piaojialeixing" column="piaojialeixing"/>
+        <result property="price" column="price"/>
+        <result property="goupiaoxuzhi" column="goupiaoxuzhi"/>
+        <result property="piaowuxiangqing" column="piaowuxiangqing"/>
+        <result property="fabushijian" column="fabushijian"/>
+        <result property="number" column="number"/>
+        <result property="selected" column="selected"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.entity.vo.KaifangrimenpiaoVO" >
+		SELECT * FROM kaifangrimenpiao  kaifangrimenpiao         
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.entity.vo.KaifangrimenpiaoVO" >
+		SELECT  kaifangrimenpiao.* FROM kaifangrimenpiao  kaifangrimenpiao 	
+ 		<where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.entity.view.KaifangrimenpiaoView" >
+
+		SELECT  kaifangrimenpiao.* FROM kaifangrimenpiao  kaifangrimenpiao 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.entity.view.KaifangrimenpiaoView" >
+		SELECT * FROM kaifangrimenpiao  kaifangrimenpiao <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+
+</mapper>
